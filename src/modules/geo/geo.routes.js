@@ -9,6 +9,13 @@ export function createGeoRoutes(repository) {
     return c.json(await list(repository.fetchProvinces.bind(repository), page, limit))
   })
 
+  routes.get('/search', async (c) => {
+    const query = c.req.query('q')?.trim() ?? ''
+    if (query.length < 2) return c.json({ status: 0, data: null, error: 'Search query must contain at least 2 characters' }, 400)
+    const { page, limit } = pagination(new URL(c.req.url).searchParams)
+    return c.json(await list((searchLimit, offset) => repository.searchLocations(query, searchLimit, offset), page, limit))
+  })
+
   routes.get('/provinces/:id/districts', async (c) => {
     const id = c.req.param('id')
     if (!validId(id)) return invalidId(c, 'province')

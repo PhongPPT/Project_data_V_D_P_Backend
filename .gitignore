@@ -1,6 +1,7 @@
 # Environments
 .env*
 !.env*.example
+/.wrangler/
 
 # Go
 bin/
@@ -17,6 +18,3 @@ obj/
 # Node.js
 node_modules/
 npm-debug.log*
-
-# Docker
-docker-compose.override.yml

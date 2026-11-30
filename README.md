@@ -1,4 +1,4 @@
-# Laos Geo API (Hono.js)
+# Laos Geo API (Hono.js on Cloudflare Workers)
 
 Hono.js API for Laos provinces, districts, and villages. It preserves the former Go API contract.
 
@@ -6,26 +6,33 @@ Hono.js API for Laos provinces, districts, and villages. It preserves the former
 
 ```text
 src/
-├── config/       # Environment configuration
-├── database/     # PostgreSQL client setup
-├── docs/         # OpenAPI and Scalar documentation routes
-├── middleware/   # Cross-cutting HTTP middleware
+├── app.js        # Hono application setup
+├── worker.js     # Cloudflare Worker entry point
+├── database/     # PostgreSQL type configuration
 ├── modules/geo/  # Geo feature: routes, service, repository
 └── shared/       # Reusable response helpers
 ```
 
 ## Configure Supabase
 
-Create a Supabase project, then run [`db/seeds/supabase_seed.sql`](db/seeds/supabase_seed.sql) in the Supabase SQL Editor once. Copy `.env.example` to `.env` and set `DATABASE_URL` to the PostgreSQL URI from **Supabase Dashboard → Connect**. Do not commit this URI.
+Create a Supabase project and import the local seed data once through Supabase SQL Editor. This project connects to Supabase through a Cloudflare Hyperdrive binding; never commit the Supabase connection URI.
 
-## Run
+## Deploy to Cloudflare Workers
 
 ```sh
-cp .env.example .env
-docker compose up --build
+npm install
+npx wrangler login
+read -s SUPABASE_DATABASE_URL
+npx wrangler hyperdrive create laos-geo-supabase --connection-string="$SUPABASE_DATABASE_URL"
+unset SUPABASE_DATABASE_URL
 ```
 
-The API connects directly to Supabase PostgreSQL and is available at `http://localhost:3005`.
+Copy the generated Hyperdrive ID into `wrangler.jsonc`, then run:
+
+```sh
+npm run dev
+npm run deploy
+```
 
 ## API
 
@@ -40,8 +47,8 @@ The API connects directly to Supabase PostgreSQL and is available at `http://loc
 ```sh
 npm install
 npm run dev
+npm run deploy
 npm test
-npm run geocode
 ```
 
-This project requires `DATABASE_URL` for Supabase PostgreSQL.
+Workers Free includes limited daily Workers and Hyperdrive usage. See Cloudflare's current limits before production use.
