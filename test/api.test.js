@@ -42,10 +42,8 @@ test('rejects invalid resource IDs with the original error envelope', async () =
   assert.deepEqual(await response.json(), { status: 0, data: null, error: 'Invalid district ID' })
 })
 
-test('serves the OpenAPI spec and docs endpoints', async () => {
-  assert.equal((await app.request('http://example.test/openapi.json')).status, 200)
-  const docs = await app.request('http://example.test/reference')
-  assert.equal(docs.status, 200)
-  assert.match(await docs.text(), /scalar/)
-  assert.equal((await app.request('http://example.test/docs')).status, 200)
+test('returns the standard not-found response for unknown routes', async () => {
+  const response = await app.request('http://example.test/docs')
+  assert.equal(response.status, 404)
+  assert.deepEqual(await response.json(), { status: 0, data: null, error: 'Not Found' })
 })

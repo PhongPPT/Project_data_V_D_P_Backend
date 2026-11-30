@@ -1,0 +1,31 @@
+import { Hono } from 'hono'
+import { list, pagination, validId } from './geo.service.js'
+
+export function createGeoRoutes(repository) {
+  const routes = new Hono()
+
+  routes.get('/provinces', async (c) => {
+    const { page, limit } = pagination(new URL(c.req.url).searchParams)
+    return c.json(await list(repository.fetchProvinces.bind(repository), page, limit))
+  })
+
+  routes.get('/provinces/:id/districts', async (c) => {
+    const id = c.req.param('id')
+    if (!validId(id)) return invalidId(c, 'province')
+    const { page, limit } = pagination(new URL(c.req.url).searchParams)
+    return c.json(await list(repository.fetchDistrictsByProvince.bind(repository, Number(id)), page, limit))
+  })
+
+  routes.get('/districts/:id/villages', async (c) => {
+    const id = c.req.param('id')
+    if (!validId(id)) return invalidId(c, 'district')
+    const { page, limit } = pagination(new URL(c.req.url).searchParams)
+    return c.json(await list(repository.fetchVillagesByDistrict.bind(repository, Number(id)), page, limit))
+  })
+
+  return routes
+}
+
+function invalidId(c, resource) {
+  return c.json({ status: 0, data: null, error: `Invalid ${resource} ID` }, 400)
+}

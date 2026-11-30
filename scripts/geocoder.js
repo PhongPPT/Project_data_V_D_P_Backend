@@ -1,8 +1,8 @@
-import { databaseConfig } from '../src/config.js'
-import { createPool } from '../src/repository.js'
+import { databaseConfig } from '../src/config/environment.js'
+import { createPostgresPool } from '../src/database/postgres.js'
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
-const pool = createPool(databaseConfig())
+const pool = createPostgresPool(databaseConfig())
 
 async function coordinates(query) {
   const url = new URL('https://nominatim.openstreetmap.org/search')

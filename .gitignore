@@ -10,8 +10,10 @@ obj/
 *.dll
 *.so
 *.dylib
+# Local database data and development-only API documentation
 /db/
-
+/docs/openapi.json
+/src/docs/scalar.js
 # Node.js
 node_modules/
 npm-debug.log*

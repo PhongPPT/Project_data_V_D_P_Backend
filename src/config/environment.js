@@ -4,8 +4,8 @@ export function databaseConfig(env = process.env) {
   if (!env.DATABASE_URL) throw new Error('DATABASE_URL is required. Set it to the Supabase PostgreSQL connection string.')
   return {
     connectionString: env.DATABASE_URL,
-    // Supabase pooler requires TLS. To verify the certificate chain as well,
-    // configure pg with Supabase's downloaded root certificate.
+    // Supabase pooler requires TLS. Configure the Supabase root certificate to
+    // enable certificate-chain verification in a stricter deployment.
     ssl: { rejectUnauthorized: false },
   }
 }

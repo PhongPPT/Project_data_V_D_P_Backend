@@ -3,12 +3,6 @@ export function pagination(searchParams) {
   return { page, limit: Math.min(positiveInt(searchParams.get('limit'), 10), 100) }
 }
 
-function positiveInt(value, fallback) {
-  if (value === null || !/^[+-]?\d+$/.test(value)) return fallback
-  const number = Number(value)
-  return Number.isSafeInteger(number) && number > 0 ? number : fallback
-}
-
 export function validId(value) {
   return /^[+-]?\d+$/.test(value) && Number.isSafeInteger(Number(value))
 }
@@ -30,6 +24,8 @@ export async function list(fetcher, page, limit) {
   }
 }
 
-export function errorResponse(error) {
-  return { status: 0, data: null, error: error instanceof Error ? error.message : String(error) }
+function positiveInt(value, fallback) {
+  if (value === null || !/^[+-]?\d+$/.test(value)) return fallback
+  const number = Number(value)
+  return Number.isSafeInteger(number) && number > 0 ? number : fallback
 }
