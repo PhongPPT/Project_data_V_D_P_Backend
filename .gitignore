@@ -1,0 +1,19 @@
+# Environments
+.env*
+!.env*.example
+
+# Go
+bin/
+obj/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Docker
+docker-compose.override.yml
