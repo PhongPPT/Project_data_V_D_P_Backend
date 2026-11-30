@@ -10,6 +10,7 @@ obj/
 *.dll
 *.so
 *.dylib
+/db/
 
 # Node.js
 node_modules/
