@@ -3,9 +3,13 @@ import './database/postgres.js'
 import { createApp } from './app.js'
 import { GeoRepository } from './modules/geo/geo.repository.js'
 import { errorResponse } from './shared/api-response.js'
+import { rateLimitResponse } from './shared/rate-limit.js'
 
 export default {
   async fetch(request, env, executionContext) {
+    const limitedResponse = await rateLimitResponse(request, env.API_RATE_LIMITER)
+    if (limitedResponse) return limitedResponse
+
     const client = new Client({ connectionString: env.HYPERDRIVE.connectionString })
 
     try {

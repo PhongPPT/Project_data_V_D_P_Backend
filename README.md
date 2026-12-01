@@ -42,6 +42,10 @@ npm run deploy
 
 `limit` defaults to 10 and is capped at 100. Each endpoint returns the existing `{ status, data, error }` response envelope.
 
+## Rate limiting
+
+The API allows up to 60 requests per minute per client IP. Requests above this limit receive `429 Too Many Requests`, a `Retry-After: 60` header, and the standard error response envelope. The limit is enforced by the Cloudflare Workers Rate Limiting binding.
+
 ## Commands
 
 ```sh
