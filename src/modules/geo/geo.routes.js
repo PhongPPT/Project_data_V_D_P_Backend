@@ -1,6 +1,8 @@
 import { Hono } from 'hono'
 import { list, pagination, validId } from './geo.service.js'
 
+const MAX_SEARCH_QUERY_LENGTH = 100
+
 export function createGeoRoutes(repository) {
   const routes = new Hono()
 
@@ -12,6 +14,7 @@ export function createGeoRoutes(repository) {
   routes.get('/search', async (c) => {
     const query = c.req.query('q')?.trim() ?? ''
     if (query.length < 2) return c.json({ status: 0, data: null, error: 'Search query must contain at least 2 characters' }, 400)
+    if (query.length > MAX_SEARCH_QUERY_LENGTH) return c.json({ status: 0, data: null, error: `Search query must not exceed ${MAX_SEARCH_QUERY_LENGTH} characters` }, 400)
     const { page, limit } = pagination(new URL(c.req.url).searchParams)
     return c.json(await list((searchLimit, offset) => repository.searchLocations(query, searchLimit, offset), page, limit))
   })

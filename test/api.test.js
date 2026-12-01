@@ -54,6 +54,17 @@ test('searches provinces, districts, and villages through one endpoint', async (
   assert.equal(body.data.list_data[0].type, 'province')
 })
 
+test('rejects overly long search queries and bounds pagination depth', async () => {
+  const tooLongQuery = 'a'.repeat(101)
+  const invalidSearch = await app.request(`http://example.test/api/v1/search?q=${tooLongQuery}`)
+  assert.equal(invalidSearch.status, 400)
+  assert.deepEqual(await invalidSearch.json(), { status: 0, data: null, error: 'Search query must not exceed 100 characters' })
+
+  const deepPage = await app.request('http://example.test/api/v1/provinces?page=999999')
+  const body = await deepPage.json()
+  assert.equal(body.data.pagination.current_page, 1000)
+})
+
 test('returns the standard not-found response for unknown routes', async () => {
   const response = await app.request('http://example.test/docs')
   assert.equal(response.status, 404)

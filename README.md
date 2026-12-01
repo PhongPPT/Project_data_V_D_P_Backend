@@ -46,6 +46,8 @@ npm run deploy
 
 The API allows up to 60 requests per minute per client IP. Requests above this limit receive `429 Too Many Requests`, a `Retry-After: 60` header, and the standard error response envelope. The limit is enforced by the Cloudflare Workers Rate Limiting binding.
 
+If the Cloudflare rate-limit binding is temporarily unavailable, the API logs the error and allows the request rather than making the API unavailable. PostgreSQL connections and queries time out after 5 seconds. Search terms are limited to 100 characters, and pages are capped at 1,000.
+
 ## Commands
 
 ```sh

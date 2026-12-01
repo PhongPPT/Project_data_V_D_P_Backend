@@ -1,5 +1,5 @@
 export function pagination(searchParams) {
-  const page = positiveInt(searchParams.get('page'), 1)
+  const page = Math.min(positiveInt(searchParams.get('page'), 1), 1_000)
   return { page, limit: Math.min(positiveInt(searchParams.get('limit'), 10), 100) }
 }
 

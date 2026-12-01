@@ -25,3 +25,15 @@ test('returns a CORS-enabled 429 response when the rate limit is exceeded', asyn
     error: 'Too Many Requests. Please try again in a minute.',
   })
 })
+
+test('allows the request when the rate-limit binding is unavailable', async () => {
+  const logs = []
+  const response = await rateLimitResponse(
+    new Request('https://api.example.test/api/v1/provinces'),
+    { limit: async () => { throw new Error('binding unavailable') } },
+    (...args) => logs.push(args),
+  )
+  assert.equal(response, null)
+  assert.equal(logs.length, 1)
+  assert.equal(logs[0][0], 'Rate limiter unavailable; allowing request.')
+})
